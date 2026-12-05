@@ -117,9 +117,9 @@ When distributing internal or third-party `.rpm` packages that lack pre-built IS
 
 ```mermaid
 flowchart LR
-    A[1. Stage Custom RPMs<br/>/var/www/html/custom-repo] --> B[2. Run createrepo_c<br/>Builds repomd.xml + .zst]
-    B --> C[3. Serve via httpd<br/>http://.131/custom-repo]
-    C --> D[4. Client Install<br/>dnf install -y tmux]
+    S1["1. Client: dnf repolist"] --> M1["GET repodata/repomd.xml"] --> O1["HTTP 200 OK Indexed"]
+    S2["2. Client: dnf install -y zsh"] --> M2["GET zsh-5.9-15.el10.x86_64.rpm<br/>45 MB/s LAN"] --> O2["GPG Check & RPM Install"]
+    S3["3. Server Audit Trail"] --> M3["Client IP: 192.168.93.130"] --> O3["/var/log/httpd/access_log<br/>HTTP 200"]
 ```
 
 </details>
