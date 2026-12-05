@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Standalone Custom RPM Repository Workflow with createrepo_c</title>
+  <desc id="d3">Workflow showing custom RPMs placed into /var/www/html/custom-repo, indexed from scratch with createrepo_c to produce repodata/repomd.xml and .zst metadata files, hardened with SELinux restorecon, and installed on Client VM via local-custom repo.</desc>
+  <defs>
+    <filter id="glow3" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="a3-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#d29922"/>
+    </marker>
+    <marker id="a3-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#a371f7"/>
+    </marker>
+    <marker id="a3-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="400" rx="14" fill="#0d1117"/>
+  <text x="32" y="38" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" font-weight="700">Standalone Custom RPM Repository Workflow (createrepo_c From Scratch)</text>
+  <text x="32" y="58" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">/var/www/html/custom-repo  -&gt;  createrepo_c  -&gt;  repodata/repomd.xml  -&gt;  dnf install tmux</text>
+
+  <circle cx="998" cy="34" r="5" fill="#a371f7">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.9s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1010" y="38" fill="#d2a8ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">INDEXED</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="96" width="232" height="214" rx="10" fill="#161b22" stroke="#d29922" stroke-width="1.6"/>
+  <rect x="38" y="103" width="212" height="4" rx="2" fill="#d29922"/>
+  <text x="144" y="132" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">1. Stage Custom RPMs</text>
+  <text x="144" y="156" text-anchor="middle" fill="#e3b341" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">/var/www/html/custom-repo</text>
+  <line x1="48" y1="170" x2="240" y2="170" stroke="#30363d" stroke-width="1"/>
+  <text x="144" y="194" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">tmux-3.3a-14...el10.rpm</text>
+  <text x="144" y="218" text-anchor="middle" fill="#8b949e" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Raw directory with zero</text>
+  <text x="144" y="236" text-anchor="middle" fill="#8b949e" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">pre-existing metadata</text>
+  <text x="144" y="274" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">755 root:root • restorecon</text>
+
+  <!-- Step 2 -->
+  <rect x="312" y="96" width="244" height="214" rx="10" fill="#161b22" stroke="#a371f7" stroke-width="1.6"/>
+  <rect x="322" y="103" width="224" height="4" rx="2" fill="#a371f7"/>
+  <text x="434" y="132" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">2. Run createrepo_c</text>
+  <text x="434" y="156" text-anchor="middle" fill="#d2a8ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">5 parallel metadata workers</text>
+  <line x1="332" y1="170" x2="536" y2="170" stroke="#30363d" stroke-width="1"/>
+  <text x="434" y="194" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">repodata/repomd.xml</text>
+  <text x="434" y="216" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">primary.xml.zst</text>
+  <text x="434" y="238" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">filelists.xml.zst</text>
+  <text x="434" y="260" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">other.xml.zst</text>
+
+  <!-- Step 3 -->
+  <rect x="608" y="96" width="216" height="214" rx="10" fill="#161b22" stroke="#39c5cf" stroke-width="1.6"/>
+  <rect x="618" y="103" width="196" height="4" rx="2" fill="#39c5cf"/>
+  <text x="716" y="132" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">3. Serve via httpd</text>
+  <text x="716" y="156" text-anchor="middle" fill="#56d4dd" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">http://.131/custom-repo</text>
+  <line x1="628" y1="170" x2="804" y2="170" stroke="#30363d" stroke-width="1"/>
+  <text x="716" y="196" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">[local-custom]</text>
+  <text x="716" y="218" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">enabled=1</text>
+  <text x="716" y="240" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">gpgcheck=1</text>
+  <text x="716" y="274" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">httpd_sys_content_t</text>
+
+  <!-- Step 4 -->
+  <rect x="876" y="96" width="196" height="214" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
+  <rect x="886" y="103" width="176" height="4" rx="2" fill="#3fb950"/>
+  <text x="974" y="132" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">4. Client Install</text>
+  <text x="974" y="156" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Client (.130)</text>
+  <line x1="896" y1="170" x2="1052" y2="170" stroke="#30363d" stroke-width="1"/>
+  <text x="974" y="196" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">dnf repolist</text>
+  <text x="974" y="218" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">dnf install -y tmux</text>
+  <text x="974" y="248" text-anchor="middle" fill="#3fb950" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">tmux-3.3a-14.el10</text>
+  <text x="974" y="274" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Verified via rpm -q</text>
+
+  <!-- Arrows -->
+  <path d="M 260 203 L 306 203" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#a3-amber)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 556 203 L 602 203" stroke="#a371f7" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#a3-purple)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 824 203 L 870 203" stroke="#3fb950" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#a3-green)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Packets -->
+  <circle r="4.5" fill="#e3b341" filter="url(#glow3)" opacity="0">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 260 203 L 306 203"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#a371f7" filter="url(#glow3)" opacity="0">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M 556 203 L 602 203"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#3fb950" filter="url(#glow3)" opacity="0">
+    <animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite" path="M 824 203 L 870 203"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Footer -->
+  <rect x="28" y="330" width="1044" height="46" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="48" y="358" fill="#d2a8ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">LIFECYCLE TIP:</text>
+  <text x="158" y="358" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Drop new .rpm files into /var/www/html/custom-repo -&gt; run createrepo_c --update -&gt; dnf clean all on clients</text>
+</svg>

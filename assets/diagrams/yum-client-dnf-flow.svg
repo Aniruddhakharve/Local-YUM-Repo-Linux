@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Client DNF Metadata Resolution, GPG Verification, and Package Download Flow</title>
+  <desc id="d2">Three-stage DNF client transaction flow between Client VM 192.168.93.130 and Alpha HTTP repository 192.168.93.131: metadata fetch, RPM download at 45 MB/s, and RPM-GPG-KEY-centosofficial signature verification.</desc>
+  <defs>
+    <filter id="glow2" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="a2-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#58a6ff"/>
+    </marker>
+    <marker id="a2-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#3fb950"/>
+    </marker>
+    <marker id="a2-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#39c5cf"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="400" rx="14" fill="#0d1117"/>
+  <text x="32" y="36" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" font-weight="700">DNF Client Transaction Lifecycle — Zero Internet Dependency</text>
+  <text x="32" y="56" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">/etc/yum.repos.d/local-centos10.repo  |  libdnf (CentOS Stream 10)  |  RPM-GPG-KEY-centosofficial</text>
+
+  <circle cx="994" cy="32" r="5" fill="#58a6ff">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1006" y="36" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">VERIFIED</text>
+
+  <!-- Stage 1 -->
+  <rect x="28" y="74" width="1044" height="92" rx="10" fill="#161b22" fill-opacity="0.45" stroke="#30363d" stroke-width="1"/>
+  <rect x="42" y="88" width="248" height="64" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <rect x="52" y="93" width="228" height="3" rx="1.5" fill="#58a6ff"/>
+  <text x="166" y="116" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">1. Client: dnf repolist</text>
+  <text x="166" y="136" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Reads local-centos10.repo</text>
+
+  <rect x="366" y="88" width="320" height="64" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <rect x="376" y="93" width="300" height="3" rx="1.5" fill="#58a6ff"/>
+  <text x="526" y="116" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">GET repodata/repomd.xml</text>
+  <text x="526" y="136" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">primary.xml.zst + comps.xml.gz</text>
+
+  <rect x="762" y="88" width="294" height="64" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="772" y="93" width="274" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="909" y="116" text-anchor="middle" fill="#3fb950" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">HTTP 200 OK Indexed</text>
+  <text x="909" y="136" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">local-baseos • local-appstream</text>
+
+  <path d="M 290 120 L 360 120" stroke="#58a6ff" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-blue)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 686 120 L 756 120" stroke="#3fb950" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-green)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Stage 2 -->
+  <rect x="28" y="180" width="1044" height="92" rx="10" fill="#161b22" fill-opacity="0.45" stroke="#30363d" stroke-width="1"/>
+  <rect x="42" y="194" width="248" height="64" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="52" y="199" width="228" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="166" y="222" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">2. Client: dnf install -y zsh</text>
+  <text x="166" y="242" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Resolves BaseOS dependency</text>
+
+  <rect x="366" y="194" width="320" height="64" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="376" y="199" width="300" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="526" y="222" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">GET zsh-5.9-15.el10.x86_64.rpm</text>
+  <text x="526" y="242" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">LAN throughput: 45 MB/s (3.4 MB)</text>
+
+  <rect x="762" y="194" width="294" height="64" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <rect x="772" y="199" width="274" height="3" rx="1.5" fill="#3fb950"/>
+  <text x="909" y="222" text-anchor="middle" fill="#3fb950" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">GPG Check &amp; RPM Install</text>
+  <text x="909" y="242" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">gpgcheck=1 • Installed cleanly</text>
+
+  <path d="M 290 226 L 360 226" stroke="#3fb950" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-green)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 686 226 L 756 226" stroke="#3fb950" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-green)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Stage 3 -->
+  <rect x="28" y="286" width="1044" height="92" rx="10" fill="#161b22" fill-opacity="0.45" stroke="#30363d" stroke-width="1"/>
+  <rect x="42" y="300" width="248" height="64" rx="8" fill="#161b22" stroke="#39c5cf" stroke-width="1.5"/>
+  <rect x="52" y="305" width="228" height="3" rx="1.5" fill="#39c5cf"/>
+  <text x="166" y="328" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">3. Server Audit Trail</text>
+  <text x="166" y="348" text-anchor="middle" fill="#56d4dd" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">/var/log/httpd/access_log</text>
+
+  <rect x="366" y="300" width="320" height="64" rx="8" fill="#161b22" stroke="#39c5cf" stroke-width="1.5"/>
+  <rect x="376" y="305" width="300" height="3" rx="1.5" fill="#39c5cf"/>
+  <text x="526" y="328" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">Client IP: 192.168.93.130</text>
+  <text x="526" y="348" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">User-Agent: libdnf (CentOS Stream 10)</text>
+
+  <rect x="762" y="300" width="294" height="64" rx="8" fill="#161b22" stroke="#39c5cf" stroke-width="1.5"/>
+  <rect x="772" y="305" width="274" height="3" rx="1.5" fill="#39c5cf"/>
+  <text x="909" y="328" text-anchor="middle" fill="#56d4dd" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="700">HTTP 200 • 3,519,047 B</text>
+  <text x="909" y="348" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Zero external WAN traffic</text>
+
+  <path d="M 290 332 L 360 332" stroke="#39c5cf" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-teal)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 686 332 L 756 332" stroke="#39c5cf" stroke-width="2.2" stroke-dasharray="6 5" fill="none" marker-end="url(#a2-teal)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Packets -->
+  <circle r="4" fill="#3fb950" filter="url(#glow2)" opacity="0">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 290 226 L 360 226"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4" fill="#3fb950" filter="url(#glow2)" opacity="0">
+    <animateMotion dur="2s" begin="0.8s" repeatCount="indefinite" path="M 686 226 L 756 226"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+</svg>

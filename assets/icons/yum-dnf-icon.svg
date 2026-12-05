@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="YUM DNF RPM Repository">
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <!-- 3D Isometric RPM Package Cube -->
+  <polygon points="128,42 192,76 128,110 64,76" fill="#38bdf8"/>
+  <polygon points="64,76 128,110 128,178 64,144" fill="#0284c7"/>
+  <polygon points="192,76 128,110 128,178 192,144" fill="#0369a1"/>
+  <polyline points="96,59 160,93 160,124" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="128" y="224" text-anchor="middle" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="30" font-weight="800" letter-spacing="1.5">YUM/DNF</text>
+</svg>

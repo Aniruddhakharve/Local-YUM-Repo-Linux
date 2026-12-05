@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Local YUM/DNF HTTP Repository Architecture on CentOS Stream 10</title>
+  <desc id="d1">Animated architecture showing CentOS Stream 10 ISO mounted at /mnt/iso copied to /var/www/html/centos10-repo and /custom-repo, indexed by createrepo_c, secured with SELinux httpd_sys_content_t and firewalld http, and served by Apache httpd 2.4.63 to LAN Client VM 192.168.93.130.</desc>
+  <defs>
+    <filter id="glow1" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#d29922"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#a371f7"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#3fb950"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="400" rx="14" fill="#0d1117"/>
+  <text x="32" y="38" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" font-weight="700">Local YUM / DNF HTTP Repository Architecture — CentOS Stream 10 (Host: Alpha)</text>
+  <text x="32" y="58" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">/dev/sr0 (/mnt/iso)  -&gt;  createrepo_c  -&gt;  httpd :80 (SELinux Enforcing)  -&gt;  LAN Clients (192.168.93.0/24)</text>
+
+  <circle cx="1012" cy="34" r="5" fill="#3fb950">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1024" y="38" fill="#3fb950" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">ACTIVE</text>
+
+  <!-- Server Boundary -->
+  <rect x="20" y="76" width="800" height="302" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="36" y="98" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">CentOS Stream 10 Repository Server — Alpha (192.168.93.131/24 • ens33 • Kernel 6.12)</text>
+
+  <!-- Card 1: ISO Media -->
+  <rect x="36" y="132" width="184" height="190" rx="10" fill="#161b22" stroke="#d29922" stroke-width="1.6"/>
+  <rect x="46" y="139" width="164" height="4" rx="2" fill="#d29922"/>
+  <text x="128" y="168" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">Installation ISO</text>
+  <text x="128" y="190" text-anchor="middle" fill="#e3b341" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">/dev/sr0 (7.6 GB)</text>
+  <text x="128" y="212" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">mount -o ro /mnt/iso</text>
+  <line x1="54" y1="226" x2="202" y2="226" stroke="#30363d" stroke-width="1"/>
+  <text x="128" y="248" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">BaseOS (947 RPMs)</text>
+  <text x="128" y="268" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">AppStream (4,476)</text>
+  <text x="128" y="294" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Copied to /var/www/html</text>
+
+  <!-- Card 2: Repo Storage & createrepo_c -->
+  <rect x="276" y="116" width="256" height="236" rx="10" fill="#161b22" stroke="#a371f7" stroke-width="1.6"/>
+  <rect x="286" y="123" width="236" height="4" rx="2" fill="#a371f7"/>
+  <text x="404" y="150" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">Repository Storage &amp; Index</text>
+  <text x="404" y="170" text-anchor="middle" fill="#d2a8ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">createrepo_c v1.1.2</text>
+  <line x1="296" y1="184" x2="512" y2="184" stroke="#30363d" stroke-width="1"/>
+  <text x="404" y="206" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">/centos10-repo/BaseOS (1.3G)</text>
+  <text x="404" y="226" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">/centos10-repo/AppStream (5.5G)</text>
+  <text x="404" y="246" text-anchor="middle" fill="#56d4dd" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">/custom-repo (tmux RPM)</text>
+  <line x1="296" y1="260" x2="512" y2="260" stroke="#30363d" stroke-width="1"/>
+  <text x="404" y="282" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">repodata/repomd.xml + .zst</text>
+  <text x="404" y="302" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">755 dirs / 644 files (root:root)</text>
+  <text x="404" y="322" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">SELinux: httpd_sys_content_t</text>
+
+  <!-- Card 3: Apache httpd + firewalld -->
+  <rect x="588" y="132" width="212" height="190" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
+  <rect x="598" y="139" width="192" height="4" rx="2" fill="#3fb950"/>
+  <text x="694" y="168" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">Apache httpd 2.4.63</text>
+  <text x="694" y="190" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Listening on TCP :80</text>
+  <line x1="606" y1="204" x2="782" y2="204" stroke="#30363d" stroke-width="1"/>
+  <text x="694" y="226" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">firewalld: http open</text>
+  <text x="694" y="248" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">HTTP/1.1 200 OK</text>
+  <text x="694" y="274" text-anchor="middle" fill="#56d4dd" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">/var/log/httpd/access_log</text>
+
+  <!-- Card 4: Client VM -->
+  <rect x="866" y="132" width="210" height="190" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+  <rect x="876" y="139" width="190" height="4" rx="2" fill="#58a6ff"/>
+  <text x="971" y="168" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">LAN Client VM</text>
+  <text x="971" y="190" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Client (192.168.93.130)</text>
+  <line x1="884" y1="204" x2="1058" y2="204" stroke="#30363d" stroke-width="1"/>
+  <text x="971" y="226" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">local-centos10.repo</text>
+  <text x="971" y="248" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">dnf install zsh tmux</text>
+  <text x="971" y="274" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">GPG Verified • 45 MB/s</text>
+
+  <!-- Animated Flow Arrows -->
+  <path d="M 220 227 L 270 227" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-amber)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 532 227 L 582 227" stroke="#a371f7" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-purple)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 800 227 L 860 227" stroke="#3fb950" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-green)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Traveling Packets -->
+  <circle r="4.5" fill="#e3b341" filter="url(#glow1)" opacity="0">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 220 227 L 270 227"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#a371f7" filter="url(#glow1)" opacity="0">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M 532 227 L 582 227"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#3fb950" filter="url(#glow1)" opacity="0">
+    <animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite" path="M 800 227 L 860 227"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+</svg>
