@@ -68,13 +68,9 @@ In enterprise data centers, air-gapped VLANs, and multi-VM lab environments, rel
 
 <div align="center">
 
-<a href="https://skillicons.dev">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=linux,redhat,bash,git,github&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=linux,redhat,bash,git,github&amp;theme=light" />
-    <img src="https://skillicons.dev/icons?i=linux,redhat,bash,git,github&amp;theme=dark" alt="Linux, Red Hat, Bash, Git, GitHub" height="48" />
-  </picture>
-</a>
+<div align="center">
+
+<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=linux,redhat,bash,git,github" alt="Linux, Red Hat, Bash, Git, GitHub" height="48" /></a>
 <img src="assets/icons/yum-dnf-icon.svg" alt="YUM and DNF RPM Repository" height="48" />
 
 </div>
