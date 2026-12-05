@@ -431,3 +431,8 @@ rm -f /etc/yum.repos.d/local-centos10.repo && mv /root/repo-backup/*.repo /etc/y
 **Mount. Index. Secure. Distribute.**
 
 </div>
+<sub>Built and verified on VMware Workstation · CentOS Stream 10 · Released under the [MIT License](LICENSE)</sub>
+
+**Mount. Index. Secure. Distribute.**
+
+</div>
