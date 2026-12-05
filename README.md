@@ -4,6 +4,7 @@
 
 <br />
 
+
 [![Status](https://img.shields.io/badge/STATUS-VERIFIED_LAB-00e5ff?style=for-the-badge&labelColor=334155)](docs/yum-repo-lab-guide.md)
 [![Version](https://img.shields.io/badge/VERSION-v1.0.0-8b5cf6?style=for-the-badge&labelColor=334155)](docs/yum-repo-lab-guide.md)
 [![License](https://img.shields.io/badge/LICENSE-MIT-facc15?style=for-the-badge&labelColor=334155)](LICENSE)
