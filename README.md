@@ -8,7 +8,6 @@
 [![Version](https://img.shields.io/badge/VERSION-v1.0.0-8b5cf6?style=for-the-badge&labelColor=334155)](docs/yum-repo-lab-guide.md)
 [![License](https://img.shields.io/badge/LICENSE-MIT-facc15?style=for-the-badge&labelColor=334155)](LICENSE)
 [![Demo](https://img.shields.io/badge/DEMO-SCREENSHOTS-3b82f6?style=for-the-badge&labelColor=334155)](#screenshots--demonstration)
-
 ![OS](https://img.shields.io/badge/OS-CentOS_Stream_10-6366f1?style=for-the-badge&logo=centos&logoColor=white&labelColor=334155)
 ![Apache](https://img.shields.io/badge/Apache_httpd-2.4.63-D22128?style=for-the-badge&logo=apache&logoColor=white&labelColor=334155)
 ![createrepo_c](https://img.shields.io/badge/createrepo__c-1.1.2-8b5cf6?style=for-the-badge&logo=redhat&logoColor=white&labelColor=334155)
