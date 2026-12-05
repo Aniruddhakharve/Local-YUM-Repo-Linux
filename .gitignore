@@ -12,8 +12,7 @@
 
 pkg/
 src/
-
-DS_Store 
+.DS_Store
 Thumbs.db 
 *.swp
 .vscode/
