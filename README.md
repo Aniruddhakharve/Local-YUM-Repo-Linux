@@ -77,9 +77,9 @@ The CentOS Stream 10 ISO (`/dev/sr0`) is mounted read-only at `/mnt/iso` and cop
 
 ```mermaid
 flowchart LR
-    ISO[Installation ISO<br/>/dev/sr0 -> /mnt/iso] --> REPO[Repository Storage<br/>BaseOS • AppStream • custom-repo<br/>createrepo_c • httpd_sys_content_t]
-    REPO --> HTTPD[Apache httpd 2.4.63<br/>TCP :80 • firewalld http]
-    HTTPD --> CLIENT[LAN Client VM<br/>192.168.93.130 • dnf install]
+    ISO["Installation ISO<br/>/dev/sr0 -> /mnt/iso"] --> REPO["Repository Storage<br/>BaseOS • AppStream • custom-repo<br/>createrepo_c • httpd_sys_content_t"]
+    REPO --> HTTPD["Apache httpd 2.4.63<br/>TCP :80 • firewalld http"]
+    HTTPD --> CLIENT["LAN Client VM<br/>192.168.93.130 • dnf install"]
 ```
 
 </details>
@@ -97,9 +97,9 @@ With online `.repo` files isolated in `/root/repo-backup/`, `Client` (`192.168.9
 
 ```mermaid
 flowchart LR
-    S1[1. Client: dnf repolist] --> M1[GET repodata/repomd.xml] --> O1[HTTP 200 OK Indexed]
-    S2[2. Client: dnf install -y zsh] --> M2[GET zsh-5.9-15.el10.x86_64.rpm<br/>45 MB/s LAN] --> O2[GPG Check & RPM Install]
-    S3[3. Server Audit Trail] --> M3[Client IP: 192.168.93.130] --> O3[/var/log/httpd/access_log<br/>HTTP 200]
+    S1["1. Client: dnf repolist"] --> M1["GET repodata/repomd.xml"] --> O1["HTTP 200 OK Indexed"]
+    S2["2. Client: dnf install -y zsh"] --> M2["GET zsh-5.9-15.el10.x86_64.rpm<br/>45 MB/s LAN"] --> O2["GPG Check & RPM Install"]
+    S3["3. Server Audit Trail"] --> M3["Client IP: 192.168.93.130"] --> O3["/var/log/httpd/access_log<br/>HTTP 200"]
 ```
 
 </details>
@@ -117,9 +117,9 @@ When distributing internal or third-party `.rpm` packages that lack pre-built IS
 
 ```mermaid
 flowchart LR
-    S1["1. Client: dnf repolist"] --> M1["GET repodata/repomd.xml"] --> O1["HTTP 200 OK Indexed"]
-    S2["2. Client: dnf install -y zsh"] --> M2["GET zsh-5.9-15.el10.x86_64.rpm<br/>45 MB/s LAN"] --> O2["GPG Check & RPM Install"]
-    S3["3. Server Audit Trail"] --> M3["Client IP: 192.168.93.130"] --> O3["/var/log/httpd/access_log<br/>HTTP 200"]
+    A["1. Stage Custom RPMs<br/>/var/www/html/custom-repo"] --> B["2. Run createrepo_c<br/>Builds repomd.xml + .zst"]
+    B --> C["3. Serve via httpd<br/>[http://192.168.93.131/custom-repo](http://192.168.93.131/custom-repo)"]
+    C --> D["4. Client Install<br/>dnf install -y tmux"]
 ```
 
 </details>
