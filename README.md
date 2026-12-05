@@ -4,16 +4,16 @@
 
 <br />
 
-[![Status](https://img.shields.io/badge/STATUS-VERIFIED_LAB-00e5ff?style=for-the-badge&labelColor=0b1220)](docs/yum-repo-lab-guide.md)
-[![Version](https://img.shields.io/badge/VERSION-v1.0.0-8b5cf6?style=for-the-badge&labelColor=0b1220)](docs/yum-repo-lab-guide.md)
-[![License](https://img.shields.io/badge/LICENSE-MIT-facc15?style=for-the-badge&labelColor=0b1220)](LICENSE)
-[![Demo](https://img.shields.io/badge/DEMO-SCREENSHOTS-3b82f6?style=for-the-badge&labelColor=0b1220)](#screenshots--demonstration)
+[![Status](https://img.shields.io/badge/STATUS-VERIFIED_LAB-00e5ff?style=for-the-badge&labelColor=334155)](docs/yum-repo-lab-guide.md)
+[![Version](https://img.shields.io/badge/VERSION-v1.0.0-8b5cf6?style=for-the-badge&labelColor=334155)](docs/yum-repo-lab-guide.md)
+[![License](https://img.shields.io/badge/LICENSE-MIT-facc15?style=for-the-badge&labelColor=334155)](LICENSE)
+[![Demo](https://img.shields.io/badge/DEMO-SCREENSHOTS-3b82f6?style=for-the-badge&labelColor=334155)](#screenshots--demonstration)
 
-![OS](https://img.shields.io/badge/OS-CentOS_Stream_10-262577?style=for-the-badge&logo=centos&logoColor=white&labelColor=0b1220)
-![Apache](https://img.shields.io/badge/Apache_httpd-2.4.63-D22128?style=for-the-badge&logo=apache&logoColor=white&labelColor=0b1220)
-![createrepo_c](https://img.shields.io/badge/createrepo__c-1.1.2-8b5cf6?style=for-the-badge&logo=redhat&logoColor=white&labelColor=0b1220)
-![SELinux](https://img.shields.io/badge/SELinux-Enforcing-16a34a?style=for-the-badge&logo=linux&logoColor=white&labelColor=0b1220)
-![VMware](https://img.shields.io/badge/Lab-VMware_Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white&labelColor=0b1220)
+![OS](https://img.shields.io/badge/OS-CentOS_Stream_10-6366f1?style=for-the-badge&logo=centos&logoColor=white&labelColor=334155)
+![Apache](https://img.shields.io/badge/Apache_httpd-2.4.63-D22128?style=for-the-badge&logo=apache&logoColor=white&labelColor=334155)
+![createrepo_c](https://img.shields.io/badge/createrepo__c-1.1.2-8b5cf6?style=for-the-badge&logo=redhat&logoColor=white&labelColor=334155)
+![SELinux](https://img.shields.io/badge/SELinux-Enforcing-16a34a?style=for-the-badge&logo=linux&logoColor=white&labelColor=334155)
+![VMware](https://img.shields.io/badge/Lab-VMware_Workstation-607078?style=for-the-badge&logo=vmware&logoColor=white&labelColor=334155)
 
 **Mount. Index. Secure. Distribute.**
 
@@ -29,11 +29,11 @@
 
 <table>
   <tr>
-    <td align="center"><h2>6.8 GB</h2><sub>OFFLINE MIRROR</sub></td>
-    <td align="center"><h2>5,423</h2><sub>PACKAGES MIRRORED</sub></td>
-    <td align="center"><h2>45 MB/s</h2><sub>LAN THROUGHPUT</sub></td>
-    <td align="center"><h2>2 VMs</h2><sub>END-TO-END VERIFIED</sub></td>
-    <td align="center"><h2>0</h2><sub>INTERNET MIRRORS NEEDED</sub></td>
+    <td align="center"><h3>6.8 GB</h3><sub>OFFLINE MIRROR</sub></td>
+    <td align="center"><h3>5,423</h3><sub>PACKAGES MIRRORED</sub></td>
+    <td align="center"><h3>45 MB/s</h3><sub>LAN THROUGHPUT</sub></td>
+    <td align="center"><h3>2 VMs</h3><sub>END-TO-END VERIFIED</sub></td>
+    <td align="center"><h3>0</h3><sub>INTERNET MIRRORS NEEDED</sub></td>
   </tr>
 </table>
 
@@ -68,7 +68,13 @@ In enterprise data centers, air-gapped VLANs, and multi-VM lab environments, rel
 
 <div align="center">
 
-<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=linux,redhat,bash,git,github" alt="Linux, Red Hat, Bash, Git, GitHub" height="48" /></a>
+<a href="https://skillicons.dev">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=linux,redhat,bash,git,github&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=linux,redhat,bash,git,github&amp;theme=light" />
+    <img src="https://skillicons.dev/icons?i=linux,redhat,bash,git,github&amp;theme=dark" alt="Linux, Red Hat, Bash, Git, GitHub" height="48" />
+  </picture>
+</a>
 <img src="assets/icons/yum-dnf-icon.svg" alt="YUM and DNF RPM Repository" height="48" />
 
 </div>
@@ -110,11 +116,11 @@ flowchart LR
     ISO -->|"cp -rv"| REPO
     HTTPD -->|"HTTP"| CLIENT
 
-    classDef hw fill:#0b1426,stroke:#00e5ff,stroke-width:2px,color:#e6faff
-    classDef svc fill:#150b33,stroke:#8b5cf6,stroke-width:2px,color:#f3ecff
+    classDef hw fill:#12203a,stroke:#00b8d4,stroke-width:2px,color:#e6faff
+    classDef svc fill:#1e1245,stroke:#8b5cf6,stroke-width:2px,color:#f3ecff
     class ISO,CLIENT hw
     class REPO,HTTPD svc
-    style ALPHA fill:#060a14,stroke:#334155,stroke-width:1px,color:#94a3b8
+    style ALPHA fill:transparent,stroke:#8b5cf6,stroke-width:1.5px,stroke-dasharray:5 5
     linkStyle default stroke:#8b5cf6,stroke-width:2px
 ```
 
@@ -163,7 +169,7 @@ flowchart LR
     B --> C["3. Serve via httpd<br/>http://192.168.93.131/custom-repo"]
     C --> D["4. Client install<br/>dnf install -y tmux"]
 
-    classDef step fill:#0b1426,stroke:#00e5ff,stroke-width:2px,color:#e6faff
+    classDef step fill:#12203a,stroke:#00b8d4,stroke-width:2px,color:#e6faff
     class A,B,C,D step
     linkStyle default stroke:#8b5cf6,stroke-width:2px
 ```
